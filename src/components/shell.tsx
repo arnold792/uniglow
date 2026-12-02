@@ -183,6 +183,13 @@ export function Footer() {
         </span>
         <span>Made for your kind of beautiful.</span>
       </div>
+      <div className="container footer-bottom">
+        <span>
+          <Link href="/terms">Terms &amp; Conditions</Link>
+          {" · "}
+          <Link href="/cookies">Cookie Policy</Link>
+        </span>
+      </div>
     </footer>
   );
 }

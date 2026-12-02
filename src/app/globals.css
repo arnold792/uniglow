@@ -942,6 +942,23 @@ footer {
   color: #8d7f86;
   font-size: 0.7rem;
 }
+.policy-page {
+  max-width: 860px;
+  padding-top: 3rem;
+  padding-bottom: 4rem;
+}
+.policy-page h1 {
+  margin: 0 0 1.25rem;
+}
+.policy-page h2 {
+  margin: 2rem 0 0.6rem;
+  font-size: 1.1rem;
+}
+.policy-page p {
+  max-width: 70ch;
+  line-height: 1.8;
+  color: #665961;
+}
 .breadcrumb {
   font-size: 0.78rem;
   color: #8a7a83;
