@@ -1,0 +1,18 @@
+UNIGLOW BEAUTY SPOT
+Next.js + Supabase website source code
+
+WhatsApp orders: +254 797 270 017
+
+1. Install Node.js 22+.
+2. In this folder, run npm ci, then npm run dev.
+3. Browse http://localhost:3000 for the read-only preview.
+4. Follow README.md to create your Supabase project, run the migration and seed,
+   create your owner login, and set .env.local.
+5. Sign in at /admin and configure actual product prices and stock.
+6. Deploy on a host that supports Next.js server routes.
+
+The 32-item starter catalogue is ready in supabase/seed.sql.
+Product artwork is illustrative. Real prices and stock are not invented.
+Customers tap Send in WhatsApp; the owner then provides payment instructions.
+
+Full setup, POS, CSV and order-management instructions: README.md

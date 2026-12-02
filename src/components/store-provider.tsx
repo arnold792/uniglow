@@ -1,0 +1,139 @@
+"use client";
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useState,
+  type ReactNode,
+} from "react";
+import type { CartLine, Product, Settings } from "@/lib/types";
+import { defaultSettings } from "@/lib/types";
+interface Store {
+  products: Product[];
+  settings: Settings;
+  demo: boolean;
+  loading: boolean;
+  error: string;
+  cart: CartLine[];
+  add: (id: string) => void;
+  setQty: (id: string, qty: number) => void;
+  clear: () => void;
+  refresh: () => Promise<void>;
+  toast: (text: string) => void;
+}
+const Context = createContext<Store | null>(null);
+export function StoreProvider({ children }: { children: ReactNode }) {
+  const [products, setProducts] = useState<Product[]>([]);
+  const [settings, setSettings] = useState(defaultSettings);
+  const [demo, setDemo] = useState(false);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+  const [cart, setCart] = useState<CartLine[]>([]);
+  const [ready, setReady] = useState(false);
+  const [message, setMessage] = useState("");
+  const refresh = useCallback(async () => {
+    try {
+      const r = await fetch("/api/catalogue", { cache: "no-store" });
+      const d = await r.json();
+      if (!r.ok) throw new Error(d.error);
+      setProducts(d.products);
+      setSettings(d.settings);
+      setDemo(d.demo);
+      setError("");
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "Could not load products.");
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+  useEffect(() => {
+    void refresh();
+    const onFocus = () => void refresh();
+    window.addEventListener("focus", onFocus);
+    return () => window.removeEventListener("focus", onFocus);
+  }, [refresh]);
+  useEffect(() => {
+    try {
+      const saved = JSON.parse(localStorage.getItem("uniglow-cart-v1") || "[]");
+      if (Array.isArray(saved))
+        setCart(
+          saved
+            .filter(
+              (x) =>
+                typeof x.productId === "string" &&
+                Number.isInteger(x.quantity) &&
+                x.quantity > 0 &&
+                x.quantity <= 999,
+            )
+            .slice(0, 50),
+        );
+    } catch {}
+    setReady(true);
+  }, []);
+  useEffect(() => {
+    if (ready) localStorage.setItem("uniglow-cart-v1", JSON.stringify(cart));
+  }, [cart, ready]);
+  useEffect(() => {
+    if (!message) return;
+    const id = setTimeout(() => setMessage(""), 3000);
+    return () => clearTimeout(id);
+  }, [message]);
+  function add(id: string) {
+    const product = products.find((p) => p.id === id);
+    if (!product || !product.price_minor || product.stock < 1) return;
+    setCart((prev) => {
+      const qty = prev.find((l) => l.productId === id)?.quantity || 0;
+      if (qty >= Math.min(product.stock, 999)) {
+        setMessage("You have reached the available quantity.");
+        return prev;
+      }
+      return qty
+        ? prev.map((l) =>
+            l.productId === id ? { ...l, quantity: l.quantity + 1 } : l,
+          )
+        : [...prev, { productId: id, quantity: 1 }];
+    });
+    setMessage("Added to your beauty bag.");
+  }
+  function setQty(id: string, qty: number) {
+    setCart((prev) =>
+      qty <= 0
+        ? prev.filter((l) => l.productId !== id)
+        : prev.map((l) =>
+            l.productId === id
+              ? { ...l, quantity: Math.min(999, Math.floor(qty)) }
+              : l,
+          ),
+    );
+  }
+  return (
+    <Context.Provider
+      value={{
+        products,
+        settings,
+        demo,
+        loading,
+        error,
+        cart,
+        add,
+        setQty,
+        clear: () => setCart([]),
+        refresh,
+        toast: setMessage,
+      }}
+    >
+      {children}
+      {message && (
+        <div className="toast" role="status">
+          {message}
+        </div>
+      )}
+    </Context.Provider>
+  );
+}
+export function useStore() {
+  const value = useContext(Context);
+  if (!value) throw new Error("Store provider missing");
+  return value;
+}

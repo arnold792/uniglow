@@ -1,0 +1,188 @@
+"use client";
+import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
+import { FormEvent, useState } from "react";
+import {
+  Search,
+  ShoppingBag,
+  Menu,
+  X,
+  MessageCircle,
+  Sparkles,
+} from "lucide-react";
+import { useStore } from "./store-provider";
+export function Header() {
+  const { cart, demo, settings } = useStore();
+  const [menu, setMenu] = useState(false);
+  const router = useRouter();
+  const path = usePathname();
+  function search(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const query = new FormData(e.currentTarget).get("q");
+    router.push("/shop?q=" + encodeURIComponent(String(query)));
+    setMenu(false);
+  }
+  if (path.startsWith("/admin")) return null;
+  return (
+    <>
+      {demo && (
+        <div className="demo-strip">
+          Preview mode · sample prices and stock · connect Supabase to accept
+          orders
+        </div>
+      )}
+      <div className="announcement">
+        Your next beauty ritual starts here.{" "}
+        <a
+          href={`https://wa.me/${settings.whatsapp_number}`}
+          target="_blank"
+          rel="noreferrer"
+        >
+          Let’s chat on WhatsApp
+        </a>
+      </div>
+      <header className="header">
+        <div className="container header-main">
+          <Link href="/" className="logo" aria-label="Uniglow Beauty Spot home">
+            uni<span>glow</span>
+            <small>BEAUTY SPOT</small>
+          </Link>
+          <form className="search" onSubmit={search}>
+            <Search size={19} />
+            <input
+              aria-label="Search beauty products"
+              name="q"
+              placeholder="Find your next beauty favourite…"
+            />
+            <button type="submit">Search</button>
+          </form>
+          <div className="header-actions">
+            <a
+              className="help-link"
+              href={`https://wa.me/${settings.whatsapp_number}`}
+              target="_blank"
+              rel="noreferrer"
+            >
+              <MessageCircle size={21} />
+              <span>
+                Beauty, with a little help<small>Chat with us</small>
+              </span>
+            </a>
+            <Link
+              href="/cart"
+              className="bag"
+              aria-label={`Beauty bag with ${cart.reduce((s, l) => s + l.quantity, 0)} items`}
+            >
+              <ShoppingBag size={24} />
+              <b>{cart.reduce((s, l) => s + l.quantity, 0)}</b>
+            </Link>
+            <button
+              className="icon-button mobile-menu"
+              onClick={() => setMenu(!menu)}
+              aria-label="Toggle navigation"
+            >
+              {menu ? <X /> : <Menu />}
+            </button>
+          </div>
+        </div>
+        <nav
+          className={"nav container " + (menu ? "is-open" : "")}
+          aria-label="Shop categories"
+        >
+          {[
+            "All beauty",
+            "Skincare",
+            "Makeup",
+            "Haircare",
+            "Fragrance",
+            "Body care",
+            "Accessories",
+          ].map((cat) => (
+            <Link
+              onClick={() => setMenu(false)}
+              key={cat}
+              href={
+                cat === "All beauty"
+                  ? "/shop"
+                  : "/shop?category=" + encodeURIComponent(cat)
+              }
+            >
+              {cat}
+            </Link>
+          ))}
+          <a
+            className="nav-chat"
+            href={`https://wa.me/${settings.whatsapp_number}`}
+            target="_blank"
+            rel="noreferrer"
+          >
+            <Sparkles size={15} /> Find your glow
+          </a>
+        </nav>
+      </header>
+    </>
+  );
+}
+export function Footer() {
+  const { settings } = useStore();
+  const path = usePathname();
+  if (path.startsWith("/admin")) return null;
+  return (
+    <footer>
+      <div className="container footer-grid">
+        <div>
+          <Link href="/" className="logo">
+            uni<span>glow</span>
+            <small>BEAUTY SPOT</small>
+          </Link>
+          <p>
+            Your everyday beauty essentials.
+            <br />A little self-care, a little confidence,
+            <br />a glow that feels like you.
+          </p>
+        </div>
+        <div>
+          <h3>Find your favourites</h3>
+          <Link href="/shop?category=Skincare">Skincare</Link>
+          <Link href="/shop?category=Makeup">Makeup</Link>
+          <Link href="/shop?category=Haircare">Haircare</Link>
+          <Link href="/shop?category=Fragrance">Fragrance</Link>
+        </div>
+        <div>
+          <h3>We’re here to help</h3>
+          <a
+            href={`https://wa.me/${settings.whatsapp_number}`}
+            target="_blank"
+            rel="noreferrer"
+          >
+            WhatsApp: +{settings.whatsapp_number}
+          </a>
+          <Link href="/shop">Browse the collection</Link>
+          <Link href="/cart">Your beauty bag</Link>
+          <Link href="/admin">Owner & staff sign in</Link>
+        </div>
+        <div>
+          <h3>Beauty on your terms</h3>
+          <p>
+            Choose your favourites. Send your order on WhatsApp. We’ll confirm
+            availability, delivery and payment with you personally.
+          </p>
+          <a
+            className="button button-outline"
+            href={`https://wa.me/${settings.whatsapp_number}`}
+            target="_blank"
+            rel="noreferrer"
+          >
+            <MessageCircle size={18} /> Say hello
+          </a>
+        </div>
+      </div>
+      <div className="container footer-bottom">
+        <span>
+          © {new Date().getFullYear()} {settings.store_name}.
+        </span>
+        <span>Made for your kind of beautiful.</span>
+      </div>
+    </footer>
+  );
+}
