@@ -2,7 +2,7 @@
 begin;
 create table public.admin_users (user_id uuid primary key references auth.users(id) on delete cascade, created_at timestamptz not null default now());
 create function public.is_admin() returns boolean language sql stable security definer set search_path='' as $$ select exists(select 1 from public.admin_users where user_id=auth.uid()) $$;
-revoke all on function public.is_admin() from public;
+revoke all on function public.is_admin() from public,anon;
 grant execute on function public.is_admin() to authenticated;
 create table public.products (
  id uuid primary key default gen_random_uuid(), sku text unique not null check(length(sku) between 2 and 64),
