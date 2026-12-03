@@ -1941,37 +1941,185 @@ td > .icon-button {
   justify-content: center;
 }
 .receipt {
-  background: white;
-  border: 1px dashed #cdbbc7;
-  padding: 2rem;
-  margin: 2rem 0;
+  --receipt-ink: #382b35;
+  --receipt-muted: #806f7b;
+  --receipt-plum: #774b69;
+  --receipt-rose: #f7edf2;
+  --receipt-gold: #d8b77e;
+  box-sizing: border-box;
+  width: min(100%, 560px);
+  margin: 2rem auto;
+  overflow-wrap: anywhere;
+  color: var(--receipt-ink);
+  background: #fffdfb;
+  border: 1px solid #e7dce2;
+  border-top: 6px solid var(--receipt-plum);
+  border-radius: 18px;
+  box-shadow: 0 18px 50px rgb(72 42 61 / 12%);
+  padding: 2.25rem 2.5rem 1.7rem;
+  font-family: var(--font-body, Arial, sans-serif);
+  text-align: left;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+.receipt-header {
+  position: relative;
+  padding: 0 0 1.6rem;
+  border-bottom: 1px dashed #d9cbd3;
   text-align: center;
-  color: #30262c;
 }
-.receipt h2 {
-  font-size: 1.8rem;
+.receipt-kicker,
+.receipt-label,
+.receipt-items-heading,
+.receipt-total > span {
+  color: var(--receipt-muted);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
 }
-.receipt h3 {
-  font-size: 0.9rem;
+.receipt-header h2 {
+  margin: 0.55rem 0 0.25rem;
+  color: var(--receipt-plum);
+  font-family: var(--font-display, Georgia, serif);
+  font-size: 1.9rem;
+  line-height: 1.1;
 }
-.receipt p {
-  font-size: 0.75rem;
+.receipt-contact {
+  margin: 0;
+  color: var(--receipt-muted);
+  font-size: 0.82rem;
+}
+.receipt-stamp {
+  display: inline-block;
+  margin-top: 1rem;
+  padding: 0.38rem 0.7rem;
+  border: 1px solid #e6d6df;
+  border-radius: 999px;
+  background: var(--receipt-rose);
+  color: var(--receipt-plum);
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+}
+.receipt-details {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1rem 1.5rem;
+  padding: 1.25rem 0;
+  border-bottom: 1px solid #eee6ea;
+}
+.receipt-details > div {
+  display: grid;
+  gap: 0.28rem;
+  min-width: 0;
+}
+.receipt-details strong {
+  font-size: 0.83rem;
+  line-height: 1.4;
+}
+.receipt-status {
+  width: fit-content;
+  border-radius: 999px;
+  padding: 0.17rem 0.5rem;
+  background: #eaf3ed;
+  color: #37654a;
+  font-size: 0.7rem !important;
+  text-transform: capitalize;
+}
+.receipt-items {
+  padding: 1.1rem 0 0.3rem;
+}
+.receipt-items-heading {
+  display: flex;
+  justify-content: space-between;
+  padding-bottom: 0.55rem;
+  border-bottom: 1px solid #eee6ea;
 }
 .receipt-line {
   display: flex;
-  align-items: start;
+  align-items: flex-start;
   justify-content: space-between;
   gap: 1rem;
-  border-bottom: 1px dotted #e2d9de;
-  padding: 0.8rem 0;
-  text-align: left;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid #f0e8ec;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+.receipt-item-description {
+  display: grid;
+  gap: 0.28rem;
+  min-width: 0;
+}
+.receipt-item-description strong {
+  font-size: 0.86rem;
+  line-height: 1.4;
+}
+.receipt-item-description span {
+  color: var(--receipt-muted);
   font-size: 0.75rem;
 }
-.receipt-line strong {
+.receipt-item-total {
+  flex: 0 0 auto;
   white-space: nowrap;
+  font-size: 0.84rem;
 }
-.receipt .subtotal {
-  font-size: 0.85rem;
+.receipt-total {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 0.8rem;
+  padding: 1rem 1.1rem;
+  border: 1px solid #ead9e2;
+  border-radius: 12px;
+  background: var(--receipt-rose);
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+.receipt-total strong {
+  color: var(--receipt-plum);
+  font-size: 1.15rem;
+}
+.receipt-footer {
+  padding-top: 1rem;
+  text-align: center;
+}
+.receipt-footer > p {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0 0 1.2rem;
+  color: var(--receipt-muted);
+  font-size: 0.75rem;
+}
+.receipt-footer > p strong {
+  color: var(--receipt-ink);
+  text-transform: capitalize;
+}
+.receipt-thanks {
+  display: grid;
+  justify-items: center;
+  gap: 0.3rem;
+  padding: 1.1rem 0;
+  border-top: 1px dashed #d9cbd3;
+}
+.receipt-thanks > span:first-child {
+  color: var(--receipt-gold);
+  font-size: 1.3rem;
+}
+.receipt-thanks strong {
+  color: var(--receipt-plum);
+  font-family: var(--font-display, Georgia, serif);
+  font-size: 1.05rem;
+}
+.receipt-thanks > span:last-child,
+.receipt-footer small {
+  color: var(--receipt-muted);
+  font-size: 0.7rem;
+  line-height: 1.5;
+}
+.receipt-footer small {
+  display: block;
 }
 .print-only {
   display: none;
@@ -2907,48 +3055,60 @@ td > .icon-button {
   body * {
     visibility: hidden !important;
   }
+  body :has(#receipt) {
+    display: contents !important;
+    visibility: visible !important;
+  }
+  body *:not(:has(#receipt)):not(#receipt):not(#receipt *) {
+    display: none !important;
+  }
   #receipt,
   #receipt * {
     visibility: visible !important;
   }
-  .print-only {
-    display: block !important;
-  }
   #receipt {
-    position: absolute;
-    left: 0;
-    top: 0;
-    width: 80mm;
-    margin: 0;
-    padding: 5mm;
-    border: 0;
-    color: #000;
+    box-sizing: border-box;
+    position: relative;
+    width: 124mm;
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 7mm;
+    border: 0.35mm solid #e7dce2;
+    border-top: 2mm solid #774b69;
+    border-radius: 4mm;
+    box-shadow: none;
+    color: #382b35;
     font-family: Arial, sans-serif;
+    font-size: 10pt;
+    line-height: 1.35;
+    overflow: visible;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  #receipt .receipt-header,
+  #receipt .receipt-details,
+  #receipt .receipt-items,
+  #receipt .receipt-total,
+  #receipt .receipt-footer {
+    break-inside: avoid;
+    page-break-inside: avoid;
   }
   #receipt h2 {
-    font-size: 17pt;
+    font-size: 21pt;
   }
-  #receipt p,
   #receipt .receipt-line {
-    font-size: 9pt;
+    font-size: 9.5pt;
+    padding: 3mm 0;
   }
   .modal-backdrop {
-    position: static !important;
-    padding: 0 !important;
-    background: none !important;
-    overflow: visible !important;
-  }
-  .modal {
-    box-shadow: none !important;
-    border: 0 !important;
-    padding: 0 !important;
+    display: contents !important;
   }
   button,
   .toast {
     display: none !important;
   }
   @page {
-    size: auto;
-    margin: 8mm;
+    size: A5 portrait;
+    margin: 10mm;
   }
 }
