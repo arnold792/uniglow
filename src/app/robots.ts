@@ -6,5 +6,6 @@ export default function robots(): MetadataRoute.Robots {
       allow: "/",
       disallow: ["/admin", "/api/", "/cart"],
     },
+    sitemap: `${process.env.NEXT_PUBLIC_SITE_URL || "https://uniglow-five.vercel.app"}/sitemap.xml`,
   };
 }
