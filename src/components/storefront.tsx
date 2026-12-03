@@ -33,155 +33,62 @@ export function LoadState() {
 }
 export function Home() {
   const { products, settings } = useStore();
+  const featured = products.filter((p) => p.featured).slice(0, 8);
+  const categoryImages = [
+    "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=700&q=85",
+    "https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=700&q=85",
+    "https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=700&q=85",
+    "https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?auto=format&fit=crop&w=700&q=85",
+    "https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?auto=format&fit=crop&w=700&q=85",
+    "https://images.unsplash.com/photo-1556229010-6c3f2c9ca5f8?auto=format&fit=crop&w=700&q=85",
+  ];
   return (
     <>
       <section className="hero">
         <div className="container hero-inner">
           <div className="hero-copy">
-            <span className="eyebrow">
-              <span className="little-star">✧</span> YOUR BEAUTY. YOUR RITUAL.
-            </span>
-            <h1>
-              A little care.
-              <br />A whole lot
-              <br />
-              of <em>glow.</em>
-            </h1>
-            <p>
-              Discover beauty essentials for every version of you. From your
-              daily skincare to your signature scent.
-            </p>
+            <span className="eyebrow"><span className="little-star">✧</span> YOUR BEAUTY. YOUR RITUAL.</span>
+            <h1>Find your<br />everyday <em>glow.</em></h1>
+            <p>Discover skincare, makeup, haircare and fragrances chosen to make your everyday routine feel a little more special.</p>
             <div className="hero-buttons">
-              <Link href="/shop" className="button">
-                Shop your glow
-              </Link>
-              <a
-                className="text-link"
-                href={`https://wa.me/${settings.whatsapp_number}`}
-                target="_blank"
-                rel="noreferrer"
-              >
-                Need a little guidance?
-              </a>
+              <Link href="/shop" className="button">Explore the collection</Link>
+              <a className="text-link" href={`https://wa.me/${settings.whatsapp_number}`} target="_blank" rel="noreferrer">Talk to our beauty team</a>
             </div>
-            <div className="hero-note">
-              <span>✦</span> Pick your favourites. Order on WhatsApp.
-            </div>
+            <div className="hero-note"><span>✦</span> Choose your favourites. We’ll take care of the rest.</div>
           </div>
           <HeroArt />
         </div>
       </section>
-      <section className="benefits container">
-        <div>
-          <PackageCheck />
-          <span>
-            Beauty, made personal
-            <small>A collection for your everyday rituals</small>
-          </span>
-        </div>
-        <div>
-          <MessageCircle />
-          <span>
-            Easy WhatsApp ordering
-            <small>Talk to a real person before you pay</small>
-          </span>
-        </div>
-        <div>
-          <Heart />
-          <span>
-            A little help goes a long way
-            <small>Ask us about your next favourite</small>
-          </span>
-        </div>
+      <section className="benefits container" aria-label="Shopping with Uniglow">
+        <div><PackageCheck /><span>Beauty essentials<small>Explore everyday favourites</small></span></div>
+        <div><MessageCircle /><span>Personal WhatsApp ordering<small>Speak to us before you pay</small></span></div>
+        <div><Heart /><span>A more personal touch<small>Real help when you need it</small></span></div>
       </section>
-      <section className="section container">
-        <div className="section-heading">
-          <div>
-            <span className="eyebrow">MEET YOUR EVERYDAY ESSENTIALS</span>
-            <h2>There’s a glow for everyone.</h2>
-          </div>
-          <Link className="text-link" href="/shop">
-            Explore all beauty
-          </Link>
-        </div>
+      <section className="section container home-categories">
+        <div className="section-heading"><div><span className="eyebrow">A LITTLE SOMETHING FOR EVERY YOU</span><h2>Make room for a little glow.</h2><p className="muted">Browse the beauty shelf by the things you love most.</p></div><Link className="text-link" href="/shop">Shop all categories</Link></div>
         <div className="category-grid">
           {categories.map((c, i) => (
-            <Link
-              href={"/shop?category=" + encodeURIComponent(c)}
-              key={c}
-              className={"category-card category-" + i}
-            >
-              <div className="category-art">
-                {
-                  [
-                    <Sparkles key="s" />,
-                    <Heart key="h" />,
-                    <span key="c">〰</span>,
-                    <span key="p">✦</span>,
-                    <span key="d">◒</span>,
-                    <ShoppingBag key="b" />,
-                  ][i]
-                }
-              </div>
-              <span>{c}</span>
+            <Link href={"/shop?category=" + encodeURIComponent(c)} key={c} className={"category-card category-photo-card category-" + i}>
+              <div className="category-photo-wrap"><img src={categoryImages[i]} alt={c + " beauty collection"} loading="lazy" /></div>
+              <span>{c}</span><small>Explore edit <span aria-hidden="true">↗</span></small>
             </Link>
           ))}
         </div>
       </section>
       <section className="section container">
-        <div className="section-heading">
-          <div>
-            <span className="eyebrow">THE UNIGLOW EDIT</span>
-            <h2>Your shelf deserves these.</h2>
-          </div>
-          <Link className="text-link" href="/shop">
-            See the whole collection
-          </Link>
-        </div>
+        <div className="section-heading"><div><span className="eyebrow">THE UNIGLOW EDIT</span><h2>Little favourites. Big feel-good energy.</h2><p className="muted">A few highlights from our beauty collection.</p></div><Link className="text-link" href="/shop">Discover everything</Link></div>
         <LoadState />
-        <div className="product-grid">
-          {products
-            .filter((p) => p.featured)
-            .slice(0, 8)
-            .map((p) => (
-              <ProductCard key={p.id} product={p} />
-            ))}
-        </div>
+        <div className="product-grid">{featured.map((p) => <ProductCard key={p.id} product={p} />)}</div>
+      </section>
+      <section className="home-editorial container">
+        <div className="home-editorial-image"><img src="https://images.unsplash.com/photo-1611930022073-b7a4ba5fcccd?auto=format&fit=crop&w=1200&q=88" alt="A calm skincare and self-care arrangement" loading="lazy" /></div>
+        <div className="home-editorial-copy"><span className="eyebrow">YOUR ROUTINE, YOUR RULES</span><h2>Small rituals.<br /><em>Beautiful</em> moments.</h2><p>From the first step of your skincare routine to the scent that stays with you, find little ways to make every day feel more like yours.</p><Link className="button" href="/shop">Find your next favourite</Link></div>
       </section>
       <section className="ritual-banner container">
-        <div>
-          <span className="eyebrow">LESS CHECKOUT. MORE CONNECTION.</span>
-          <h2>
-            Your beauty bag.
-            <br />
-            Our WhatsApp. <em>Easy.</em>
-          </h2>
-        </div>
-        <div>
-          <p>
-            Fill your bag with the things you love. Send us your order on
-            WhatsApp, and we’ll help with availability, delivery and how to pay.
-          </p>
-          <a
-            className="button button-dark"
-            href={`https://wa.me/${settings.whatsapp_number}`}
-            target="_blank"
-            rel="noreferrer"
-          >
-            <MessageCircle size={19} /> Let’s find your glow
-          </a>
-        </div>
+        <div><span className="eyebrow">A PERSONAL WAY TO SHOP</span><h2>Your beauty bag.<br />Our WhatsApp. <em>Easy.</em></h2></div>
+        <div><p>Choose the products you love and send your order to us on WhatsApp. We’ll personally confirm availability, delivery or collection, and the payment details before you pay.</p><a className="button button-dark" href={`https://wa.me/${settings.whatsapp_number}`} target="_blank" rel="noreferrer"><MessageCircle size={19} /> Let’s talk beauty</a></div>
       </section>
-      <section
-        className="brand-strip container"
-        aria-label="Brands in our starter collection"
-      >
-        <span>CeraVe</span>
-        <span>GARNIER</span>
-        <span>MAYBELLINE</span>
-        <span>FENTY BEAUTY</span>
-        <span>rabanne</span>
-      </section>
+      <section className="brand-strip container" aria-label="Brands in our starter collection"><span>CeraVe</span><span>GARNIER</span><span>MAYBELLINE</span><span>FENTY BEAUTY</span><span>rabanne</span></section>
     </>
   );
 }
