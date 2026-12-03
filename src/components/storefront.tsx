@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   MessageCircle,
   PackageCheck,
@@ -15,6 +15,9 @@ import { useStore } from "./store-provider";
 import { HeroArt, ProductArt } from "./product-art";
 import { ProductCard } from "./product-card";
 import { money } from "@/lib/commerce";
+
+const PRODUCTS_PER_PAGE = 12;
+
 export function LoadState() {
   const { loading, error, refresh } = useStore();
   return loading ? (
@@ -100,6 +103,10 @@ export function Shop() {
   const [brand, setBrand] = useState("all");
   const [sort, setSort] = useState("featured");
   const [stockOnly, setStockOnly] = useState(false);
+  const [page, setPage] = useState(1);
+  useEffect(() => {
+    setPage(1);
+  }, [cat, q, brand, sort, stockOnly]);
   let shown = products.filter(
     (p) =>
       (cat === "All beauty" || p.category === cat) &&
@@ -117,6 +124,12 @@ export function Shop() {
         : sort === "name"
           ? a.name.localeCompare(b.name)
           : Number(b.featured) - Number(a.featured),
+  );
+  const pageCount = Math.max(1, Math.ceil(shown.length / PRODUCTS_PER_PAGE));
+  const currentPage = Math.min(page, pageCount);
+  const pagedProducts = shown.slice(
+    (currentPage - 1) * PRODUCTS_PER_PAGE,
+    currentPage * PRODUCTS_PER_PAGE,
   );
   return (
     <main className="container shop-main">
@@ -178,7 +191,14 @@ export function Shop() {
         </aside>
         <div className="shop-results">
           <div className="results-bar">
-            <span>{shown.length} beauty essentials</span>
+            <span>
+              {shown.length === 0
+                ? "No beauty essentials"
+                : `Showing ${(currentPage - 1) * PRODUCTS_PER_PAGE + 1}–${Math.min(
+                    currentPage * PRODUCTS_PER_PAGE,
+                    shown.length,
+                  )} of ${shown.length} beauty essentials`}
+            </span>
             <label>
               <SlidersHorizontal size={16} />
               <span className="sr-only">Sort products</span>
@@ -201,10 +221,33 @@ export function Shop() {
             </div>
           ) : (
             <div className="product-grid shop-products">
-              {shown.map((p) => (
+              {pagedProducts.map((p) => (
                 <ProductCard key={p.id} product={p} />
               ))}
             </div>
+          )}
+          {!loading && !error && pageCount > 1 && (
+            <nav className="shop-pagination" aria-label="Product pages">
+              <button
+                className="button button-outline button-small"
+                type="button"
+                disabled={currentPage === 1}
+                onClick={() => setPage(currentPage - 1)}
+              >
+                Previous
+              </button>
+              <span aria-live="polite">
+                Page {currentPage} of {pageCount}
+              </span>
+              <button
+                className="button button-outline button-small"
+                type="button"
+                disabled={currentPage === pageCount}
+                onClick={() => setPage(currentPage + 1)}
+              >
+                Next
+              </button>
+            </nav>
           )}
         </div>
       </div>

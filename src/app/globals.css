@@ -1056,6 +1056,19 @@ footer {
 .shop-products {
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
+.shop-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin: 2.5rem 0 1rem;
+}
+.shop-pagination > span {
+  min-width: 6rem;
+  color: var(--muted);
+  font-size: 0.82rem;
+  text-align: center;
+}
 .empty-state {
   text-align: center;
   padding: 5rem 2rem;
