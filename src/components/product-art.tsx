@@ -200,34 +200,14 @@ export function ProductArt({
 }
 export function HeroArt() {
   return (
-    <div
-      className="hero-art"
-      aria-label="An original illustration of a beauty collection"
-    >
-      <span className="hero-orbit" />
-      <div className="hero-jar">
-        <div>
-          uniglow<small>THE DAILY RITUAL</small>
-        </div>
-      </div>
-      <div className="hero-bottle">
-        <div className="bottle-cap" />
-        <div className="bottle-label">
-          uniglow
-          <small>
-            YOUR KIND
-            <br />
-            OF GLOW
-          </small>
-          <span>BEAUTY ESSENTIALS</span>
-        </div>
-      </div>
-      <span className="hero-sphere" />
-      <div className="art-caption">
-        A LITTLE CARE.
-        <br />A LOT OF GLOW.
-      </div>
-      <span className="hero-spark">✧</span>
+    <div className="hero-art hero-photo-art">
+      <img
+        src="https://images.unsplash.com/photo-1611930022073-b7a4ba5fcccd?auto=format&fit=crop&w=1400&q=90"
+        alt="Beautifully arranged skincare and beauty essentials"
+        fetchPriority="high"
+      />
+      <div className="hero-photo-caption"><span>THE UNIGLOW EDIT</span><strong>A little care.<br />A whole lot of glow.</strong></div>
+      <span className="hero-photo-orbit" aria-hidden="true" />
     </div>
   );
 }
