@@ -18,6 +18,8 @@ import { categories } from "@/lib/types";
 import { useStore } from "./store-provider";
 import { HeroArt, ProductArt } from "./product-art";
 import { ProductCard } from "./product-card";
+import { ProductRail } from "./product-rail";
+import { BeautyFinder } from "./beauty-finder";
 import { money } from "@/lib/commerce";
 
 const PRODUCTS_PER_PAGE = 12;
@@ -61,13 +63,13 @@ export function Home() {
             transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
           >
             <span className="eyebrow"><span className="little-star">✧</span> BEAUTY SHOP IN CHUKA · NEAR CHUKA UNIVERSITY</span>
-            <h1>Find your<br />everyday <em>glow.</em></h1>
-            <p>Discover skincare, makeup, haircare and fragrances chosen to make your everyday routine feel a little more special. Visit us at 100 Metres in Ndagani, Chuka, near Chuka University.</p>
-            <div className="hero-buttons">
+            <motion.h1 initial={reduceMotion ? false : { opacity: 0, y: 18 }} animate={reduceMotion ? undefined : { opacity: 1, y: 0 }} transition={{ duration: 0.58, delay: 0.1 }}>Discover your<br />everyday <em>glow.</em></motion.h1>
+            <motion.p initial={reduceMotion ? false : { opacity: 0, y: 12 }} animate={reduceMotion ? undefined : { opacity: 1, y: 0 }} transition={{ duration: 0.48, delay: 0.22 }}>Discover skincare, makeup, haircare and fragrances chosen to make your everyday routine feel a little more special. Visit us at 100 Metres in Ndagani, Chuka, near Chuka University.</motion.p>
+            <motion.div className="hero-buttons" initial={reduceMotion ? false : { opacity: 0, y: 10 }} animate={reduceMotion ? undefined : { opacity: 1, y: 0 }} transition={{ duration: 0.42, delay: 0.34 }}>
               <Link href="/shop" className="button">Explore the collection</Link>
               <a className="text-link" href={`https://wa.me/${settings.whatsapp_number}`} target="_blank" rel="noreferrer">Talk to our beauty team</a>
-            </div>
-            <div className="hero-note"><span>✦</span> Choose your favourites. We’ll take care of the rest.</div>
+            </motion.div>
+            <motion.div className="hero-note" initial={reduceMotion ? false : { opacity: 0 }} animate={reduceMotion ? undefined : { opacity: 1 }} transition={{ duration: 0.4, delay: 0.5 }}><span>✦</span> Choose your favourites. We’ll take care of the rest.</motion.div>
           </motion.div>
           <HeroArt />
         </div>
@@ -77,6 +79,25 @@ export function Home() {
         <motion.div initial={reduceMotion ? false : { opacity: 0, y: 14 }} whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.42, delay: 0.08 }}><MessageCircle /><span>Personal WhatsApp ordering<small>Speak to us before you pay</small></span></motion.div>
         <motion.div initial={reduceMotion ? false : { opacity: 0, y: 14 }} whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.42, delay: 0.16 }}><Heart /><span>A more personal touch<small>Real help when you need it</small></span></motion.div>
       </section>
+      <motion.div
+        className="beauty-marquee"
+        aria-hidden="true"
+        initial={reduceMotion ? false : { opacity: 0 }}
+        whileInView={reduceMotion ? undefined : { opacity: 1 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.45 }}
+      >
+        <div className="beauty-marquee-track" aria-hidden="true">
+          {[0, 1].map((copy) => (
+            <div className="beauty-marquee-group" key={copy}>
+              <span>Your beauty, your glow</span><i>✦</i>
+              <span>Discover your signature scent</span><i>✦</i>
+              <span>Skincare for your everyday ritual</span><i>✦</i>
+              <span>Make room for a little glow</span><i>✦</i>
+            </div>
+          ))}
+        </div>
+      </motion.div>
       <section className="section container home-categories">
         <motion.div className="section-heading" initial={reduceMotion ? false : { opacity: 0, y: 16 }} whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.48 }}><div><span className="eyebrow">A LITTLE SOMETHING FOR EVERY YOU</span><h2>Make room for a little glow.</h2><p className="muted">Browse the beauty shelf by the things you love most.</p></div><Link className="text-link" href="/shop">Shop all categories</Link></motion.div>
         <div className="category-grid">
@@ -100,12 +121,13 @@ export function Home() {
       <section className="section container">
         <motion.div className="section-heading" initial={reduceMotion ? false : { opacity: 0, y: 16 }} whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.48 }}><div><span className="eyebrow">THE UNIGLOW EDIT</span><h2>Little favourites. Big feel-good energy.</h2><p className="muted">A few highlights from our beauty collection.</p></div><Link className="text-link" href="/shop">Discover everything</Link></motion.div>
         <LoadState />
-        <div className="product-grid">{featured.map((p, i) => <ProductCard key={p.id} product={p} index={i} />)}</div>
+        <ProductRail products={featured} />
       </section>
       <section className="home-editorial container">
         <motion.div className="home-editorial-image" initial={reduceMotion ? false : { opacity: 0, x: -20 }} whileInView={reduceMotion ? undefined : { opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }}><img src="https://images.unsplash.com/photo-1611930022073-b7a4ba5fcccd?auto=format&fit=crop&w=1200&q=88" alt="A calm skincare and self-care arrangement" loading="lazy" /></motion.div>
         <motion.div className="home-editorial-copy" initial={reduceMotion ? false : { opacity: 0, x: 20 }} whileInView={reduceMotion ? undefined : { opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.6, delay: 0.08 }}><span className="eyebrow">YOUR ROUTINE, YOUR RULES</span><h2>Small rituals.<br /><em>Beautiful</em> moments.</h2><p>From the first step of your skincare routine to the scent that stays with you, find little ways to make every day feel more like yours.</p><Link className="button" href="/shop">Find your next favourite</Link></motion.div>
       </section>
+      <div className="container"><BeautyFinder /></div>
       <section className="ritual-banner container">
         <motion.div initial={reduceMotion ? false : { opacity: 0, y: 16 }} whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5 }}><span className="eyebrow">A PERSONAL WAY TO SHOP</span><h2>Your beauty bag.<br />Our WhatsApp. <em>Easy.</em></h2></motion.div>
         <motion.div initial={reduceMotion ? false : { opacity: 0, y: 16 }} whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: 0.08 }}><p>Choose the products you love and send your order to us on WhatsApp. We’ll personally confirm availability, delivery or collection, and the payment details before you pay.</p><a className="button button-dark" href={`https://wa.me/${settings.whatsapp_number}`} target="_blank" rel="noreferrer"><MessageCircle size={19} /> Let’s talk beauty</a></motion.div>
@@ -149,14 +171,18 @@ export function Shop() {
   const reduceMotion = useReducedMotion();
   const cat = params.get("category") || "All beauty";
   const q = params.get("q") || "";
+  const favoritesQuery = params.get("favorites") === "1";
   const [brand, setBrand] = useState("all");
   const [sort, setSort] = useState("featured");
   const [stockOnly, setStockOnly] = useState(false);
-  const [favoritesOnly, setFavoritesOnly] = useState(false);
+  const [favoritesOnly, setFavoritesOnly] = useState(favoritesQuery);
   const [page, setPage] = useState(1);
   useEffect(() => {
     setPage(1);
   }, [cat, q, brand, sort, stockOnly, favoritesOnly]);
+  useEffect(() => {
+    setFavoritesOnly(favoritesQuery);
+  }, [favoritesQuery]);
   let shown = products.filter(
     (p) =>
       (cat === "All beauty" || p.category === cat) &&

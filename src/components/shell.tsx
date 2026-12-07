@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { FormEvent, useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
   Search,
   ShoppingBag,
@@ -10,10 +11,13 @@ import {
   MessageCircle,
   Sparkles,
   MapPin,
+  Heart,
 } from "lucide-react";
 import { useStore } from "./store-provider";
 export function Header() {
-  const { cart, demo, settings, products } = useStore();
+  const { cart, demo, settings, products, favorites } = useStore();
+  const reduceMotion = useReducedMotion();
+  const itemCount = cart.reduce((sum, line) => sum + line.quantity, 0);
   const [menu, setMenu] = useState(false);
   const [searchTerm, setSearchTerm] = useState("");
   const router = useRouter();
@@ -97,10 +101,28 @@ export function Header() {
             <Link
               href="/cart"
               className="bag"
-              aria-label={`Beauty bag with ${cart.reduce((s, l) => s + l.quantity, 0)} items`}
+              aria-label={`Beauty bag with ${itemCount} items`}
             >
-              <ShoppingBag size={24} />
-              <b>{cart.reduce((s, l) => s + l.quantity, 0)}</b>
+              <motion.span
+                key={`bag-icon-${itemCount}`}
+                initial={reduceMotion ? false : { y: 0 }}
+                animate={reduceMotion ? undefined : { y: [0, -4, 0] }}
+                transition={{ duration: 0.28, ease: "easeOut" }}
+                aria-hidden="true"
+              >
+                <ShoppingBag size={24} />
+              </motion.span>
+              <AnimatePresence initial={false} mode="popLayout">
+                <motion.b
+                  key={itemCount}
+                  initial={reduceMotion ? false : { scale: 0.65, opacity: 0 }}
+                  animate={{ scale: 1, opacity: 1 }}
+                  exit={reduceMotion ? undefined : { scale: 0.65, opacity: 0 }}
+                  transition={{ duration: 0.18 }}
+                >
+                  {itemCount}
+                </motion.b>
+              </AnimatePresence>
             </Link>
             <button
               className="icon-button mobile-menu"
@@ -136,6 +158,13 @@ export function Header() {
               {cat}
             </Link>
           ))}
+          <Link
+            className="nav-favorites"
+            onClick={() => setMenu(false)}
+            href="/shop?favorites=1"
+          >
+            <Heart size={15} aria-hidden="true" /> Saved favourites ({favorites.length})
+          </Link>
           <a
             className="nav-chat"
             href={`https://wa.me/${settings.whatsapp_number}`}

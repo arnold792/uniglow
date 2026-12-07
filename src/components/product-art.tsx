@@ -209,13 +209,20 @@ export function HeroArt() {
       animate={reduceMotion ? undefined : { opacity: 1, scale: 1, y: 0 }}
       transition={{ duration: 0.8, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
     >
-      <Image
-        src="https://images.unsplash.com/photo-1611930022073-b7a4ba5fcccd?auto=format&fit=crop&w=1400&q=90"
-        alt="Beautifully arranged skincare and beauty essentials"
-        fill
-        sizes="(max-width: 640px) 90vw, (max-width: 900px) 45vw, 44vw"
-        fetchPriority="high"
-      />
+      <motion.div
+        className="hero-photo-image"
+        initial={reduceMotion ? false : { scale: 1.08 }}
+        animate={reduceMotion ? undefined : { scale: 1 }}
+        transition={{ duration: 1.2, ease: "easeOut" }}
+      >
+        <Image
+          src="https://images.unsplash.com/photo-1611930022073-b7a4ba5fcccd?auto=format&fit=crop&w=1400&q=90"
+          alt="Beautifully arranged skincare and beauty essentials"
+          fill
+          sizes="(max-width: 640px) 90vw, (max-width: 900px) 45vw, 44vw"
+          fetchPriority="high"
+        />
+      </motion.div>
       <motion.div className="hero-photo-caption" initial={reduceMotion ? false : { opacity: 0, y: 12 }} animate={reduceMotion ? undefined : { opacity: 1, y: 0 }} transition={{ duration: 0.45, delay: 0.55 }}><span>THE UNIGLOW EDIT</span><strong>A little care.<br />A whole lot of glow.</strong></motion.div>
       <span className="hero-photo-orbit" aria-hidden="true" />
     </motion.div>

@@ -1,13 +1,14 @@
-@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;550;600;650;700&family=Manrope:wght@400;500;600;700;800&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@400;450;500;550;600;650;700&family=Manrope:wght@400;500;600;700;800&display=swap");
 :root {
-  --ink: #30262c;
-  --muted: #766d72;
+  --ink: #5a4140;
+  --muted: #746966;
   --rose: #873b56;
   --rose-dark: #642a40;
-  --blush: #f6e8e9;
+  --blush: #f7ede9;
+  --champagne: #e8cfc7;
   --line: #eae5e7;
   --green: #25694b;
-  --cream: #fcfaf9;
+  --cream: #f8f5f0;
   --radius: 10px;
   font-size: 16px;
 }
@@ -18,7 +19,7 @@ body {
   margin: 0;
   color: var(--ink);
   font-family: "DM Sans", Arial, sans-serif;
-  background: #fff;
+  background: var(--cream);
   line-height: 1.55;
 }
 h1,
@@ -29,8 +30,8 @@ p {
 }
 h1,
 h2 {
-  font-family: Georgia, "Times New Roman", serif;
-  font-weight: 400;
+  font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  font-weight: 500;
   line-height: 1.13;
   letter-spacing: -0.035em;
 }
@@ -388,7 +389,7 @@ input[type="checkbox"] {
   display: none;
 }
 .hero {
-  background: #f6e9e9;
+  background: var(--blush);
   overflow: hidden;
 }
 .hero-inner {
@@ -827,8 +828,8 @@ input[type="checkbox"] {
   font-weight: 600;
 }
 .add-button {
-  width: 32px;
-  height: 32px;
+  width: 44px;
+  height: 44px;
   display: grid;
   place-items: center;
   background: white;
@@ -2823,8 +2824,8 @@ td > .icon-button {
     padding: 2px 6px;
   }
   .add-button {
-    width: 30px;
-    height: 30px;
+    width: 44px;
+    height: 44px;
   }
   .ritual-banner {
     grid-template-columns: 1fr;

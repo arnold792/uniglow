@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { StoreProvider } from "@/components/store-provider";
 import { Header, Footer } from "@/components/shell";
+import { WhatsAppFloat } from "@/components/whatsapp-float";
 import "./globals.css";
 import "./enhancements.css";
 export const metadata: Metadata = {
@@ -68,6 +69,7 @@ export default function RootLayout({
           <Header />
           <div id="content">{children}</div>
           <Footer />
+          <WhatsAppFloat />
         </StoreProvider>
       </body>
     </html>

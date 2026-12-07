@@ -4,11 +4,18 @@ import {
   useCallback,
   useContext,
   useEffect,
+  lazy,
+  Suspense,
   useState,
   type ReactNode,
 } from "react";
 import type { CartLine, Product, Settings } from "@/lib/types";
 import { defaultSettings } from "@/lib/types";
+const MiniCartDrawer = lazy(() =>
+  import("./mini-cart-drawer").then((module) => ({
+    default: module.MiniCartDrawer,
+  })),
+);
 interface Store {
   products: Product[];
   settings: Settings;
@@ -17,6 +24,8 @@ interface Store {
   error: string;
   cart: CartLine[];
   favorites: string[];
+  miniCartOpen: boolean;
+  lastAddedId: string | null;
   add: (id: string) => void;
   toggleFavorite: (id: string) => void;
   setQty: (id: string, qty: number) => void;
@@ -33,6 +42,9 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const [error, setError] = useState("");
   const [cart, setCart] = useState<CartLine[]>([]);
   const [favorites, setFavorites] = useState<string[]>([]);
+  const [miniCartOpen, setMiniCartOpen] = useState(false);
+  const [miniCartMounted, setMiniCartMounted] = useState(false);
+  const [lastAddedId, setLastAddedId] = useState<string | null>(null);
   const [ready, setReady] = useState(false);
   const [message, setMessage] = useState("");
   const refresh = useCallback(async () => {
@@ -100,6 +112,14 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   function add(id: string) {
     const product = products.find((p) => p.id === id);
     if (!product || !product.price_minor || product.stock < 1) return;
+    const currentQuantity = cart.find((line) => line.productId === id)?.quantity || 0;
+    if (currentQuantity >= Math.min(product.stock, 999)) {
+      setMessage("You have reached the available quantity.");
+      return;
+    }
+    setLastAddedId(id);
+    setMiniCartMounted(true);
+    setMiniCartOpen(true);
     setCart((prev) => {
       const qty = prev.find((l) => l.productId === id)?.quantity || 0;
       if (qty >= Math.min(product.stock, 999)) {
@@ -112,7 +132,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
           )
         : [...prev, { productId: id, quantity: 1 }];
     });
-    setMessage("Added to your beauty bag.");
+    setMessage("");
   }
   function setQty(id: string, qty: number) {
     setCart((prev) =>
@@ -142,6 +162,8 @@ export function StoreProvider({ children }: { children: ReactNode }) {
         error,
         cart,
         favorites,
+        miniCartOpen,
+        lastAddedId,
         add,
         toggleFavorite,
         setQty,
@@ -151,6 +173,17 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       }}
     >
       {children}
+      <Suspense fallback={null}>
+        {miniCartMounted && (
+          <MiniCartDrawer
+            open={miniCartOpen}
+            onClose={() => setMiniCartOpen(false)}
+            products={products}
+            cart={cart}
+            lastAddedId={lastAddedId}
+          />
+        )}
+      </Suspense>
       {message && (
         <div className="toast" role="status">
           {message}
