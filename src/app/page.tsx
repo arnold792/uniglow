@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { Home } from "@/components/storefront";
 
 export const metadata: Metadata = {
-  title: "Beauty, skincare, makeup & fragrance in Kenya",
-  description: "Discover skincare, makeup, haircare and fragrance at Uniglow Beauty Spot. Explore everyday beauty favourites and place your order personally on WhatsApp.",
+  title: "Beauty Shop in 100 Metres, Chuka | Uniglow",
+  description: "Shop skincare, makeup, haircare and fragrance at Uniglow Beauty Spot in 100 Metres, Ndagani, Chuka, near Chuka University. Browse online and order on WhatsApp.",
   alternates: { canonical: "/" },
 };
 

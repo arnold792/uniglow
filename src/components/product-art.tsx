@@ -1,5 +1,7 @@
 "use client";
+import Image from "next/image";
 import { useId, useState } from "react";
+import { motion, useReducedMotion } from "framer-motion";
 import type { Product } from "@/lib/types";
 const tones: Record<string, string[]> = {
   Skincare: ["#c3d6c7", "#416554"],
@@ -199,15 +201,23 @@ export function ProductArt({
   );
 }
 export function HeroArt() {
+  const reduceMotion = useReducedMotion();
   return (
-    <div className="hero-art hero-photo-art">
-      <img
+    <motion.div
+      className="hero-art hero-photo-art"
+      initial={reduceMotion ? false : { opacity: 0, scale: 0.98, y: 10 }}
+      animate={reduceMotion ? undefined : { opacity: 1, scale: 1, y: 0 }}
+      transition={{ duration: 0.8, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
+    >
+      <Image
         src="https://images.unsplash.com/photo-1611930022073-b7a4ba5fcccd?auto=format&fit=crop&w=1400&q=90"
         alt="Beautifully arranged skincare and beauty essentials"
+        fill
+        sizes="(max-width: 640px) 90vw, (max-width: 900px) 45vw, 44vw"
         fetchPriority="high"
       />
-      <div className="hero-photo-caption"><span>THE UNIGLOW EDIT</span><strong>A little care.<br />A whole lot of glow.</strong></div>
+      <motion.div className="hero-photo-caption" initial={reduceMotion ? false : { opacity: 0, y: 12 }} animate={reduceMotion ? undefined : { opacity: 1, y: 0 }} transition={{ duration: 0.45, delay: 0.55 }}><span>THE UNIGLOW EDIT</span><strong>A little care.<br />A whole lot of glow.</strong></motion.div>
       <span className="hero-photo-orbit" aria-hidden="true" />
-    </div>
+    </motion.div>
   );
 }

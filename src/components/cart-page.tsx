@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useState, type FormEvent } from "react";
+import { motion, useReducedMotion } from "framer-motion";
 import {
   MessageCircle,
   Minus,
@@ -15,6 +16,7 @@ import { money } from "@/lib/commerce";
 import type { Order } from "@/lib/types";
 import { LoadState } from "./storefront";
 export function CartPage() {
+  const reduceMotion = useReducedMotion();
   const {
     cart,
     products,
@@ -156,7 +158,12 @@ export function CartPage() {
       </main>
     );
   return (
-    <main className="container cart-page">
+    <motion.main
+      className="container cart-page"
+      initial={reduceMotion ? false : { opacity: 0, y: 14 }}
+      animate={reduceMotion ? undefined : { opacity: 1, y: 0 }}
+      transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
+    >
       <div className="breadcrumb">
         <Link href="/">Home</Link> / Your beauty bag
       </div>
@@ -165,8 +172,14 @@ export function CartPage() {
       <div className="cart-layout">
         <div>
           <div className="cart-items">
-            {lines.map((l) => (
-              <div key={l.productId} className="cart-line">
+            {lines.map((l, i) => (
+              <motion.div
+                key={l.productId}
+                className="cart-line"
+                initial={reduceMotion ? false : { opacity: 0, x: -12 }}
+                animate={reduceMotion ? undefined : { opacity: 1, x: 0 }}
+                transition={{ duration: 0.32, delay: reduceMotion ? 0 : i * 0.05 }}
+              >
                 <div className="cart-art">
                   {l.product && <ProductArt product={l.product} />}
                 </div>
@@ -223,7 +236,7 @@ export function CartPage() {
                     <Trash2 size={18} />
                   </button>
                 </div>
-              </div>
+              </motion.div>
             ))}
           </div>
           <Link href="/shop" className="text-link">
@@ -242,7 +255,13 @@ export function CartPage() {
             </p>
           </div>
         </div>
-        <form className="checkout-panel" onSubmit={checkout}>
+        <motion.form
+          className="checkout-panel"
+          onSubmit={checkout}
+          initial={reduceMotion ? false : { opacity: 0, y: 12 }}
+          animate={reduceMotion ? undefined : { opacity: 1, y: 0 }}
+          transition={{ duration: 0.42, delay: 0.08 }}
+        >
           <h2>A little closer to your glow.</h2>
           <div className="subtotal">
             <span>Items subtotal</span>
@@ -340,8 +359,8 @@ export function CartPage() {
             No payment is taken here. Your details are saved for the owner to
             manage this order.
           </small>
-        </form>
+        </motion.form>
       </div>
-    </main>
+    </motion.main>
   );
 }

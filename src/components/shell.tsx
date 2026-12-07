@@ -9,13 +9,25 @@ import {
   X,
   MessageCircle,
   Sparkles,
+  MapPin,
 } from "lucide-react";
 import { useStore } from "./store-provider";
 export function Header() {
-  const { cart, demo, settings } = useStore();
+  const { cart, demo, settings, products } = useStore();
   const [menu, setMenu] = useState(false);
+  const [searchTerm, setSearchTerm] = useState("");
   const router = useRouter();
   const path = usePathname();
+  const searchSuggestions =
+    searchTerm.trim().length >= 2
+      ? products
+          .filter((product) =>
+            `${product.name} ${product.brand} ${product.category}`
+              .toLowerCase()
+              .includes(searchTerm.trim().toLowerCase()),
+          )
+          .slice(0, 8)
+      : [];
   function search(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const query = new FormData(e.currentTarget).get("q");
@@ -25,21 +37,23 @@ export function Header() {
   if (path.startsWith("/admin")) return null;
   return (
     <>
-      {demo && (
-        <div className="demo-strip">
-          Preview mode · sample prices and stock · connect Supabase to accept
-          orders
+      <div className="store-announcements" role="region" aria-label="Store information">
+        {demo && (
+          <div className="demo-strip">
+            Preview mode · sample prices and stock · connect Supabase to accept
+            orders
+          </div>
+        )}
+        <div className="announcement">
+          Your next beauty ritual starts here.{" "}
+          <a
+            href={`https://wa.me/${settings.whatsapp_number}`}
+            target="_blank"
+            rel="noreferrer"
+          >
+            Let’s chat on WhatsApp
+          </a>
         </div>
-      )}
-      <div className="announcement">
-        Your next beauty ritual starts here.{" "}
-        <a
-          href={`https://wa.me/${settings.whatsapp_number}`}
-          target="_blank"
-          rel="noreferrer"
-        >
-          Let’s chat on WhatsApp
-        </a>
       </div>
       <header className="header">
         <div className="container header-main">
@@ -52,8 +66,20 @@ export function Header() {
             <input
               aria-label="Search beauty products"
               name="q"
+              list="beauty-search-suggestions"
+              value={searchTerm}
+              onChange={(event) => setSearchTerm(event.target.value)}
               placeholder="Find your next beauty favourite…"
             />
+            <datalist id="beauty-search-suggestions">
+              {searchSuggestions.map((product) => (
+                <option
+                  key={product.id}
+                  value={product.name}
+                  label={`${product.brand} · ${product.category}`}
+                />
+              ))}
+            </datalist>
             <button type="submit">Search</button>
           </form>
           <div className="header-actions">
@@ -142,14 +168,25 @@ export function Footer() {
           </p>
         </div>
         <div>
-          <h3>Find your favourites</h3>
+          <h2>Find your favourites</h2>
           <Link href="/shop?category=Skincare">Skincare</Link>
           <Link href="/shop?category=Makeup">Makeup</Link>
           <Link href="/shop?category=Haircare">Haircare</Link>
           <Link href="/shop?category=Fragrance">Fragrance</Link>
         </div>
         <div>
-          <h3>We’re here to help</h3>
+          <h2>We’re here to help</h2>
+          <p className="footer-location">
+            <MapPin size={16} aria-hidden="true" />
+            <span>100 Metres, MMJ5+XJ2, Ndagani, Chuka</span>
+          </p>
+          <a
+            href="https://www.google.com/maps/search/?api=1&query=Uniglow+Beauty+Spot%2C+MMJ5%2BXJ2%2C+100+Metres%2C+Ndagani%2C+Chuka%2C+Kenya"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Get directions
+          </a>
           <a
             href={`https://wa.me/${settings.whatsapp_number}`}
             target="_blank"
@@ -162,7 +199,7 @@ export function Footer() {
           <Link href="/admin">Owner & staff sign in</Link>
         </div>
         <div>
-          <h3>Beauty on your terms</h3>
+          <h2>Beauty on your terms</h2>
           <p>
             Choose your favourites. Send your order on WhatsApp. We’ll confirm
             availability, delivery and payment with you personally.

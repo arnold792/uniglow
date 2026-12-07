@@ -813,7 +813,7 @@ input[type="checkbox"] {
 .size-label {
   display: block;
   font-size: 0.75rem;
-  color: #8c8187;
+  color: #62565e;
   margin-top: 0.3rem;
 }
 .product-price {
@@ -873,7 +873,7 @@ input[type="checkbox"] {
   justify-content: space-between;
   padding: 1.5rem 0 3.5rem;
   gap: 1.5rem;
-  color: #898084;
+  color: #5d525a;
 }
 .brand-strip span {
   font-family: Georgia, serif;
@@ -905,14 +905,14 @@ footer {
   grid-template-columns: 1.2fr 1fr 1.3fr 1.5fr;
   gap: 2.7rem;
 }
-.footer-grid h3 {
+.footer-grid h2 {
   font-size: 0.85rem;
   margin-bottom: 1rem;
 }
 .footer-grid p,
 .footer-grid > div > a:not(.logo):not(.button) {
   font-size: 0.78rem;
-  color: #84747e;
+  color: #61545c;
   line-height: 1.85;
 }
 .footer-grid > div > a:not(.logo):not(.button) {
@@ -939,7 +939,7 @@ footer {
   border-top: 1px solid #e8dee3;
   padding: 1.3rem 0;
   margin-top: 2.5rem;
-  color: #8d7f86;
+  color: #655b61;
   font-size: 0.7rem;
 }
 .policy-page {
@@ -961,7 +961,7 @@ footer {
 }
 .breadcrumb {
   font-size: 0.78rem;
-  color: #8a7a83;
+  color: #5f525a;
   margin: 1.5rem 0 2.3rem;
 }
 .breadcrumb a:hover {
@@ -990,7 +990,7 @@ footer {
 .shop-sidebar {
   padding-top: 0.6rem;
 }
-.shop-sidebar h3 {
+.shop-sidebar h2 {
   font-size: 0.9rem;
 }
 .shop-sidebar > a {
@@ -1003,7 +1003,7 @@ footer {
 }
 .shop-sidebar > a span {
   font-size: 0.75rem;
-  color: #a4949b;
+  color: #61545c;
 }
 .shop-sidebar > a.selected {
   color: var(--rose);
@@ -2507,7 +2507,7 @@ td > .icon-button {
     gap: 0.5rem;
     padding-bottom: 1rem;
   }
-  .shop-sidebar h3 {
+  .shop-sidebar h2 {
     display: none;
   }
   .shop-sidebar > a {
@@ -2843,7 +2843,7 @@ td > .icon-button {
   .footer-grid > div:last-child {
     grid-column: 1/-1;
   }
-  .footer-grid h3 {
+  .footer-grid h2 {
     font-size: 0.75rem;
   }
   .footer-grid p,

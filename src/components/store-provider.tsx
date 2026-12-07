@@ -16,7 +16,9 @@ interface Store {
   loading: boolean;
   error: string;
   cart: CartLine[];
+  favorites: string[];
   add: (id: string) => void;
+  toggleFavorite: (id: string) => void;
   setQty: (id: string, qty: number) => void;
   clear: () => void;
   refresh: () => Promise<void>;
@@ -30,6 +32,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [cart, setCart] = useState<CartLine[]>([]);
+  const [favorites, setFavorites] = useState<string[]>([]);
   const [ready, setReady] = useState(false);
   const [message, setMessage] = useState("");
   const refresh = useCallback(async () => {
@@ -69,11 +72,26 @@ export function StoreProvider({ children }: { children: ReactNode }) {
             .slice(0, 50),
         );
     } catch {}
+    try {
+      const savedFavorites = JSON.parse(
+        localStorage.getItem("uniglow-favorites-v1") || "[]",
+      );
+      if (Array.isArray(savedFavorites))
+        setFavorites(
+          savedFavorites
+            .filter((id): id is string => typeof id === "string")
+            .slice(0, 200),
+        );
+    } catch {}
     setReady(true);
   }, []);
   useEffect(() => {
     if (ready) localStorage.setItem("uniglow-cart-v1", JSON.stringify(cart));
   }, [cart, ready]);
+  useEffect(() => {
+    if (ready)
+      localStorage.setItem("uniglow-favorites-v1", JSON.stringify(favorites));
+  }, [favorites, ready]);
   useEffect(() => {
     if (!message) return;
     const id = setTimeout(() => setMessage(""), 3000);
@@ -107,6 +125,13 @@ export function StoreProvider({ children }: { children: ReactNode }) {
           ),
     );
   }
+  function toggleFavorite(id: string) {
+    setFavorites((prev) =>
+      prev.includes(id)
+        ? prev.filter((favorite) => favorite !== id)
+        : [...prev, id],
+    );
+  }
   return (
     <Context.Provider
       value={{
@@ -116,7 +141,9 @@ export function StoreProvider({ children }: { children: ReactNode }) {
         loading,
         error,
         cart,
+        favorites,
         add,
+        toggleFavorite,
         setQty,
         clear: () => setCart([]),
         refresh,
